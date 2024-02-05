@@ -1,5 +1,8 @@
 ## Week 3
 
+<details><summary> Exercise 1 </summary>
+<p>
+
 1. First, I downloaded the two files.
 * File 1: https://drive.google.com/file/d/1hdKcsY2FPshxs19mMpvNB6BSuM-LtNco/view?usp=sharing
 * File 2: https://drive.google.com/file/d/1aABeXUPSyqpw91kQuxXIsaFwD0-n9eOe/view?usp=sharing
@@ -27,3 +30,7 @@ ls *txt | wc -l
 ```
 bash count_files.sh
 ```
+
+</p>
+</details>
+
