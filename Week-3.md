@@ -1,6 +1,6 @@
 ## Week 3
 
-<details><summary> Exercise 1 </summary>
+<details><summary> Exercise 1 - 2.5.24 </summary>
 <p>
 
 1. First, I downloaded the two files.
