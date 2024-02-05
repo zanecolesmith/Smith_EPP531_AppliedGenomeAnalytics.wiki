@@ -27,7 +27,18 @@ cd Exercise_1
 nano count_files.sh
 ```
 ```
+# Count number of files.
+echo "Number of files:"
 ls *txt | wc -l
+
+# Count number of individual sequences.
+echo "Number of sequences:"
+for file in *txt
+do
+        cat $file >> seqs.txt
+done &&
+grep '>' seqs.txt | wc -l &&
+rm seqs.txt
 ```
 ```
 bash count_files.sh
