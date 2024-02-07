@@ -1,6 +1,6 @@
 ## Lab 
 
-Directory: `/home/zsmith`
+Directory: `/pickett_sphinx/projects/EPP531_AGA/zsmith10/Commandline_Lab`
 
 1. Create a new screen named "LAB_1".
 ```
@@ -80,7 +80,6 @@ rm drive-download-20240207T201733Z-001
 ```
 
 13. Count the number of files in the folder.
-
 ```
 ls -lh .
 ```
@@ -105,7 +104,6 @@ tail -n 10 mgGenes.txt
 ```
 
 17. Count the no. of genes on positive strand in "mgGenes.txt".
-
 ```
 grep -c '+' mgGenes.txt
 ```
@@ -132,16 +130,24 @@ Total Genes: 525
 
 22. Extract the "+" genes excluding the gene names into new file "Plus_genes.txt".
 ```
+grep '+' mgGenes.txt > Plus_genes.txt
 ```
 
 23. Extract the "-" genes excluding the gene names into new file "Minus_genes.txt".
 ```
+grep '-' mgGenes.txt > Minus_genes.txt
 ```
 
 24. Count the number of genes again in both the files.
-
+```
+grep -c '+' Plus_genes.txt
+grep -c '-' Minus_genes.txt
+```
 
 25. Extract line 250 from the file "mgGenes.txt".
+```
+head -n 250 mgGenes.txt | tail -n 1
+```
 
 26. Exit the screen.
 ```
