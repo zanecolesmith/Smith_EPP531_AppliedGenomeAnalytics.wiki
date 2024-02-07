@@ -117,16 +117,31 @@ grep -c '-' mgGenes.txt
 
 19. Compare it to the number of gene.
 ```
-Positive Strand Genes (227) + Negative Strand Genes (299) = 526
-Total Genes: 525
+x=$((227+299)); echo $x
+# or 
+let x=(227+299); echo $x
+
+#Positive Strand Genes (227) + Negative Strand Genes (299) = 526
+#Total Genes: 525
 ```
 * We are 1 gene over.
 
 20. Find the flaw.
+```
+# Some of the gene names include hyphens.
 
+# To find them,
+cut -f 5 mgGenes.txt | grep '-'
+```
+* Output: 
+```
+rpmG-2
+polC-2
+```
 
 21. Edit the file "mgGenes.txt". in the text editor and repeat step 17 & 18 and count the number of genes again.
-
+```
+```
 
 22. Extract the "+" genes excluding the gene names into new file "Plus_genes.txt".
 ```
