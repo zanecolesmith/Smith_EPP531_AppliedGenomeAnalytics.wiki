@@ -11,7 +11,7 @@
 | ------------- | ------------- |
 | Week 1 | No Lab
 | Week 2 | No Lab |
-| Week 3 | Coming soon |
+| Week 3 | [Lab 1](https://github.com/zanecolesmith/Smith_EPP531_AppliedGenomeAnalytics/wiki/Lab-1) |
 | Week 4 | Coming soon |
 | Week 5 | Coming soon |
 | Week 6 | Coming soon |
