@@ -45,7 +45,8 @@ makeblastdb -in zebrafish.1.protein.faa -dbtype prot
 
 8. Run blast to compare "mgProteome.fasta" peptide sequence to Zebrafish database.
 ```
-
+ln -s ../Commandline_Lab/mgProteome.fasta .
+blastp -query mgProteome.fasta -db zebrafish.1.protein.faa -out zebra_vs_mg.txt
 ```
 
 9. Discuss the results.
@@ -55,4 +56,7 @@ Check!
 
 10. Run the same commands using program "Diamond".
 ```
+spack load diamond@2.0.15%gcc@8.4.1
+diamond --query TAIR10_chr_all.fas --db zebrafish.1.protein.faa --out -f 6
+
 ```
