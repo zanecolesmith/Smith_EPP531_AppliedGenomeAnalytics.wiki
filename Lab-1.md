@@ -140,23 +140,26 @@ polC-2
 ```
 
 21. Edit the file "mgGenes.txt". in the text editor and repeat step 17 & 18 and count the number of genes again.
+New gene names:
 ```
+rpmG2
+polC2
 ```
 
 22. Extract the "+" genes excluding the gene names into new file "Plus_genes.txt".
 ```
-grep '+' mgGenes.txt > Plus_genes.txt
+cut -f 1-4 mgGenes.txt | grep '+' > Plus_genes.txt
 ```
 
 23. Extract the "-" genes excluding the gene names into new file "Minus_genes.txt".
 ```
-grep '-' mgGenes.txt > Minus_genes.txt
+cut -f 1-4 mgGenes.txt | grep '-' > Minus_genes.txt
 ```
 
 24. Count the number of genes again in both the files.
 ```
-grep -c '+' Plus_genes.txt
-grep -c '-' Minus_genes.txt
+grep -c '+' Plus_genes.txt # 299
+grep -c '-' Minus_genes.txt # 226
 ```
 
 25. Extract line 250 from the file "mgGenes.txt".
