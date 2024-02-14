@@ -54,7 +54,7 @@ blastp -query mgProteome.fasta -db zebrafish.1.protein.faa -out zebra_vs_mg.txt
 Check!
 ```
 
-10. Run the same commands using the program "Diamond".
+10a. Run the same commands using the program "Diamond".
 ```
 nano run_diamond.sh
 ```
