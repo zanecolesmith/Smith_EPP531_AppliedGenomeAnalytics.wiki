@@ -1,5 +1,5 @@
 
-## Week 3
+## Week 2
 
 
 <details><summary> Exercise 1 - 2.5.24 </summary>
