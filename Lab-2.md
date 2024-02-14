@@ -54,9 +54,76 @@ blastp -query mgProteome.fasta -db zebrafish.1.protein.faa -out zebra_vs_mg.txt
 Check!
 ```
 
-10. Run the same commands using program "Diamond".
+10. Run the same commands using the program "Diamond".
 ```
+nano run_diamond.sh
+```
+```
+# Load diamond
 spack load diamond@2.0.15%gcc@8.4.1
-diamond --query TAIR10_chr_all.fas --db zebrafish.1.protein.faa --out -f 6
 
+# Make database
+diamond makedb --in zebrafish.1.protein.faa --db zebrafish.1.protein.db
+
+# Run diamond & output a tsv file.
+diamond \
+        blastp \
+        --db zebrafish.1.protein.db.dmnd \
+        --query Araport11_pep_20220914 \
+        --out arabidopsis_2_zebrafish.txt \
+        --threads 50
+```
+```
+bash run_diamond.sh
+```
+
+10b. This yields an error:
+```
+Error: Error reading input stream at line 333236: Invalid character ( ) in sequence
+```
+
+10c. I fixed this by looking at the error line with head piped into tail. Then, I grepped for the offending sequence to ensure there was only one copy. Finally, I used cat to print the new file (corrected with sed) into a new file.
+```
+head -n 333236 Araport11_pep_20220914 | tail -n 1
+```
+```
+grep 'MDLIKYFTFSMIIFILGIWGILLNRRNILIMLMSIELMLLAVNL NFLVFSVSLDDMMGQVFALLVLTVAAAESAIGLAIFVITFRVRGTIAVEFINSIQG' Araport11_pep_20220914
+```
+* Looks like there's only one instance of the error.
+
+10d. Then I fixed the file with a quick sed script.
+```
+nano fixfile.sh
+```
+```
+in=$(echo MDLIKYFTFSMIIFILGIWGILLNRRNILIMLMSIELMLLAVNL NFLVFSVSLDDMMGQVFALLVLTVAAAESAIGLAIFVITFRVRGTIAVEFINSIQG)
+out=$(echo MDLIKYFTFSMIIFILGIWGILLNRRNILIMLMSIELMLLAVNLNFLVFSVSLDDMMGQVFALLVLTVAAAESAIGLAIFVITFRVRGTIAVEFINSIQG)
+
+cat Araport11_pep_20220914 | sed "s/$in/$out/" > Araport11_pep_20220914_fixed
+```
+```
+bash fixfile.sh
+```
+
+10e. Finally, I reran diamond on the new, fixed file.
+```
+nano run_diamond.sh
+```
+```
+# Load diamond
+spack load diamond@2.0.15%gcc@8.4.1
+
+# Make database
+diamond makedb --in zebrafish.1.protein.faa --db zebrafish.1.protein.db
+
+# Run diamond
+diamond \
+        blastp \
+        --db zebrafish.1.protein.db.dmnd \
+        --query Araport11_pep_20220914_fixed \
+        --out arabidopsis_2_zebrafish.txt \
+        --threads 50
+```
+```
+bash run_diamond.sh
 ```
