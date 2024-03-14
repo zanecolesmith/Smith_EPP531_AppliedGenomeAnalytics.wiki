@@ -179,6 +179,67 @@ hifiasm \
 sbatch run_hifiasm.qsh
 ```
 
+4. We then converted the GFA files to FASTA format with gfatools.
+```
+nano run_gfa2fasta.qsh
+```
+```
+for file in *.gfa
+do
+    outfile=$(basename $file | sed 's/.gfa/.fasta')
+    gfatools \
+        gfa2fa \
+        $file \
+        $outfile
+done
+```
+```
+sbatch run_gfa2fasta.qsh
+```
+
+5. Finally, we used BBmap to generate some basic stats.
+```
+nano run_bbmap.qsh
+```
+```
+#!/bin/bash
+#SBATCH --job-name=run_bbmap_stats
+#SBATCH --nodes=1
+#SBATCH --ntasks=10
+#SBATCH --mem=10G
+#SBATCH -A ACF-UTK0032
+#SBATCH --partition=campus
+#SBATCH --qos=campus
+#SBATCH --time=1:00:00
+#SBATCH --mail-type=BEGIN,END,FAIL
+#SBATCH --mail-user=lwy647@vols.utk.edu
+
+eval "$(conda shell.bash hook)"
+
+conda activate bbmap
+
+# get stats
+
+# hap1
+/nfs/home/lwy647/.conda/envs/bbmap/bin/stats.sh -Xmx20g \
+in=sassafrass_v1.0_s55.hic.hap1.p_ctg.fasta \
+> sassafrass_v1.0_s55.hic.hap1.p_ctg.stats.txt
+
+# hap2
+/nfs/home/lwy647/.conda/envs/bbmap/bin/stats.sh -Xmx20g \
+in=sassafrass_v1.0_s55.hic.hap2.p_ctg.fasta \
+> sassafrass_v1.0_s55.hic.hap2.p_ctg.stats.txt
+
+# primary
+/nfs/home/lwy647/.conda/envs/bbmap/bin/stats.sh -Xmx20g \
+in=sassafrass_v1.0_s55.hic.p_ctg.fasta \
+> sassafrass_v1.0_s55.hic.p_ctg.stats.txt
+```
+```
+sbatch run_bbmap.qsh
+```
+
+
 </p>
 </details>
 
@@ -310,6 +371,60 @@ hifiasm \
 sbatch run_hifiasm.qsh
 ```
 
+4. We then converted the GFA files to FASTA format with gfatools. The normal awk way that we convert these GFAs to FASTA does not work properly.
+```
+nano run_gfa2fasta.qsh
+```
+```
+for file in *.gfa
+do
+    outfile=$(basename $file | sed 's/.gfa/.fasta')
+    gfatools \
+        gfa2fa \
+        $file \
+        $outfile
+done
+```
+```
+sbatch run_gfa2fasta.qsh
+```
+5. Finally, we used BBmap to generate some basic stats.
+```
+nano run_bbmap.qsh
+```
+```
+#!/bin/bash
+#SBATCH --job-name=run_bbmap_stats
+#SBATCH --nodes=1
+#SBATCH --ntasks=10
+#SBATCH --mem=10G
+#SBATCH -A ACF-UTK0032
+#SBATCH --partition=campus
+#SBATCH --qos=campus
+#SBATCH --time=1:00:00
+#SBATCH --mail-type=BEGIN,END,FAIL
+#SBATCH --mail-user=lwy647@vols.utk.edu
+
+eval "$(conda shell.bash hook)"
+conda activate bbmap
+
+# get stats
+
+for file in *hic*.fasta
+do
+    outfile=$(basename $file | sed 's/.fasta/.stats.txt/')
+
+    /nfs/home/lwy647/.conda/envs/bbmap/bin/stats.sh -Xmx20g \
+    in=$file \
+    > $outfile
+done
+
+```
+```
+sbatch run_bbmap.qsh
+```
+
+
 </p>
 </details>
 
@@ -320,7 +435,35 @@ sbatch run_hifiasm.qsh
 
 Directory: `/lustre/isaac/proj/UTK0032/EPP_531_AppliedGenomeAnalytics/analysis/04_busco_diploid`
 
-1.
+1. First, I linked my diploid contig-level assembly over.
+```
+ln -s /lustre/isaac/proj/UTK0032/EPP_531_AppliedGenomeAnalytics/analysis/03_hifiasm_diploid/sassafrass_v1.0_s55_4n.hic.p_ctg.fasta .
+```
+
+2. Then, I ran BUSCO to assess the relative completeness of the genome.
+```
+#!/bin/bash
+#SBATCH --job-name=run_busco
+#SBATCH --nodes=1
+#SBATCH --ntasks=20
+#SBATCH --mem=40G
+#SBATCH -A ACF-UTK0032
+#SBATCH --partition=campus
+#SBATCH --qos=campus
+#SBATCH --time=12:00:00
+#SBATCH --mail-type=BEGIN,END,FAIL
+#SBATCH --mail-user=lwy647@vols.utk.edu
+
+eval "$(conda shell.bash hook)"
+
+conda activate busco
+
+busco \
+        -i sassafrass_v1.0_s55.hic.p_ctg.fasta \
+        -m genome \
+        -l embryophyta_odb10 \
+        -c 20 \
+```
 
 </p>
 </details>
@@ -332,7 +475,35 @@ Directory: `/lustre/isaac/proj/UTK0032/EPP_531_AppliedGenomeAnalytics/analysis/0
 
 Directory: `/lustre/isaac/proj/UTK0032/EPP_531_AppliedGenomeAnalytics/analysis/04_busco_polyploid`
 
-1.
+1. First, I linked my tetraploid contig-level assembly over.
+```
+ln -s /lustre/isaac/proj/UTK0032/EPP_531_AppliedGenomeAnalytics/analysis/03_hifiasm_diploid/sassafrass_v1.0_s55_4n.hic.p_ctg.fasta .
+```
+
+2. Then, I ran BUSCO to assess the relative completeness of the genome.
+```
+#!/bin/bash
+#SBATCH --job-name=run_busco
+#SBATCH --nodes=1
+#SBATCH --ntasks=20
+#SBATCH --mem=40G
+#SBATCH -A ACF-UTK0032
+#SBATCH --partition=campus
+#SBATCH --qos=campus
+#SBATCH --time=12:00:00
+#SBATCH --mail-type=BEGIN,END,FAIL
+#SBATCH --mail-user=lwy647@vols.utk.edu
+
+eval "$(conda shell.bash hook)"
+
+conda activate busco
+
+busco \
+        -i sassafrass_v1.0_s55_4n.hic.p_ctg.fasta \
+        -m genome \
+        -l embryophyta_odb10 \
+        -c 20 \
+```
 
 </p>
 </details>
