@@ -513,7 +513,7 @@ busco \
 <details><summary> 05. Remove Chloroplast </summary>
 <p>
 
-Directory: ``
+Directory: `/lustre/isaac/proj/UTK0032/EPP_531_AppliedGenomeAnalytics/analysis/05_remove_chloroplast`
 
 </p>
 </details>
@@ -523,32 +523,46 @@ Directory: ``
 <details><summary> 06. Remove Mitochondria </summary>
 <p>
 
-Directory: ``
+Directory: `/lustre/isaac/proj/UTK0032/EPP_531_AppliedGenomeAnalytics/analysis/06_remove_mitochondria`
 
 </p>
 </details>
 
 ***
 
-<details><summary> 07. Juicer </summary>
+<details><summary> 07. BUSCO - After Organelle Removal </summary>
 <p>
-Directory: ``
+
+Directory: `/lustre/isaac/proj/UTK0032/EPP_531_AppliedGenomeAnalytics/analysis/07_busco_post-organelle-removal`
 
 </p>
 </details>
 
 ***
 
-<details><summary> 08. 3D-DNA </summary>
+<details><summary> 08. Juicer </summary>
 <p>
-Directory: ``
+
+Directory: `/lustre/isaac/proj/UTK0032/EPP_531_AppliedGenomeAnalytics/analysis/08_juicer`
 
 </p>
 </details>
 
 ***
 
-<details><summary> 09. Juicebox </summary>
+<details><summary> 09. 3D-DNA </summary>
+<p>
+
+Directory: `/lustre/isaac/proj/UTK0032/EPP_531_AppliedGenomeAnalytics/analysis/09_3ddna`
+
+1.
+
+</p>
+</details>
+
+***
+
+<details><summary> 10. Juicebox </summary>
 <p>
 Directory: `Local Machine`
 
