@@ -509,3 +509,50 @@ busco \
 </details>
 
 ***
+
+<details><summary> 05. Remove Chloroplast </summary>
+<p>
+
+Directory: ``
+
+</p>
+</details>
+
+***
+
+<details><summary> 06. Remove Mitochondria </summary>
+<p>
+
+Directory: ``
+
+</p>
+</details>
+
+***
+
+<details><summary> 07. Juicer </summary>
+<p>
+Directory: ``
+
+</p>
+</details>
+
+***
+
+<details><summary> 08. 3D-DNA </summary>
+<p>
+Directory: ``
+
+</p>
+</details>
+
+***
+
+<details><summary> 09. Juicebox </summary>
+<p>
+Directory: `Local Machine`
+
+1. Here, we manually corrected the assembly in JBAT.
+
+</p>
+</details>
