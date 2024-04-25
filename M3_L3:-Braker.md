@@ -140,16 +140,20 @@ mkdir braker_hap1
 
 Script for running BBRAKER
 ```
-singularity exec -B $PWD /sphinx_local/images/braker3_latest.sif braker.pl --genome=Redbud_Ragtag_Salsa_Hap2.masked.fasta \
---bam=Redbud_Hap1-rna_Aligned.sortedByCoord.out.bam \
---prot_seq=Viridiplantae.fa \
---workingdir=braker_hap1 \
---threads 5 \
---useexisting \
---gff3 \
---AUGUSTUS_CONFIG_PATH $AUGUSTUS_CONFIG_PATH \
---species=Ccanadensis
+singularity exec -B $PWD /sphinx_local/images/braker3_latest.sif braker.pl \
+    --genome=Redbud_Ragtag_Salsa_Hap2.masked.fasta \
+    --bam=Redbud_Hap1-rna_Aligned.sortedByCoord.out.bam \
+    --prot_seq=Viridiplantae.fa \
+    --workingdir=braker_hap1 \
+    --threads 5 \
+    --useexisting \
+    --gff3 \
+    --AUGUSTUS_CONFIG_PATH $AUGUSTUS_CONFIG_PATH \
+    --species=Ccanadensis
+```
+
 Check the stats on gff3 file
+```
 cat braker.gff3 | awk '{a[$3]++}END{for(k in a){print k,a[k]}}'
 ```
 
