@@ -111,21 +111,35 @@ wget https://bioinf.uni-greifswald.de/bioinf/partitioned_odb11/Viridiplantae.fa.
 ```
 
 #gunzip
+```
 gunzip Viridiplantae.fa.gz
+```
+
 Set the path for BRAKER and AUGUSTUS config files
+```
 export BRAKER_SIF=/sphinx_local/images/braker3_latest.sif
 export AUGUSTUS_CONFIG_PATH=~/miniconda3/envs/busco/config
 echo $AUGUSTUS_CONFIG_PATH
+```
+
 Set path for AUGUSTUS config file in singularity interactive shell
+```
 singularity shell -B $PWD $BRAKER_SIF
 export AUGUSTUS_CONFIG_PATH=~/miniconda3/envs/busco/config
 echo $AUGUSTUS_CONFIG_PATH
-
+```
 #Exit the interactive shell
+```
 Ctrl + D
+```
+
 Make a new directory
+```
 mkdir braker_hap1
+```
+
 Script for running BBRAKER
+```
 singularity exec -B $PWD /sphinx_local/images/braker3_latest.sif braker.pl --genome=Redbud_Ragtag_Salsa_Hap2.masked.fasta \
 --bam=Redbud_Hap1-rna_Aligned.sortedByCoord.out.bam \
 --prot_seq=Viridiplantae.fa \
@@ -137,5 +151,7 @@ singularity exec -B $PWD /sphinx_local/images/braker3_latest.sif braker.pl --gen
 --species=Ccanadensis
 Check the stats on gff3 file
 cat braker.gff3 | awk '{a[$3]++}END{for(k in a){print k,a[k]}}'
+```
+
 Homework
 Rub BUSCO on the protein fasta file.
