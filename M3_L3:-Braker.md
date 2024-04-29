@@ -159,3 +159,34 @@ cat braker.gff3 | awk '{a[$3]++}END{for(k in a){print k,a[k]}}'
 
 Homework
 Rub BUSCO on the protein fasta file.
+
+9. EnTAP
+The Eukaryotic Non-Model Transcriptome Annotation Pipeline ([EnTAP](https://onlinelibrary.wiley.com/doi/full/10.1111/1755-0998.13106)) is designed to improve the accuracy, speed, and flexibility of functional gene annotation for de novo assembled transcriptomes in non-model eukaryotes. [EnTAP Documentation](https://entap.readthedocs.io/en/v0.8.1-beta/introduction.html)
+
+Rename the BRAKER protein file
+```
+mv braker.aa Ccanadensis_protein_hap1.fasta
+```
+
+Softlink the protein file to EnTAP directory
+```
+ln -s path_to/Ccanadensis_protein_hap1.fasta .
+```
+
+Load the required dependencies
+```
+spack load diamond
+spack load rsem
+spack load interproscan
+spack load transdecoder
+```
+
+Run EnTAP
+```
+/sphinx_local/software/EnTAP-1.0.0/bin/EnTAP \
+--runP \
+-i Ccanadensis_protein_hap1.fasta \
+--ini /sphinx_local/software/EnTAP-1.0.0/entap_config_Oct2023.ini \
+-d /sphinx_local/software/EnTAP-1.0.0/bin/uniprot_sprot.dmnd \
+-t 5
+```
