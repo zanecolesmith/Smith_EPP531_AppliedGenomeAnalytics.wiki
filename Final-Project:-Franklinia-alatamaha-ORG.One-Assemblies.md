@@ -6,7 +6,7 @@
 
 ***
 
-<details><summary> 00. Downloading Camellia sinensis references </summary>
+<details><summary> 00. Downloading <i>Camellia sinensis</i> references </summary>
 <p>
 
 Before beginning, we downloaded the following genome references from NCBI and stored them in the following directories to use later in the analysis.
