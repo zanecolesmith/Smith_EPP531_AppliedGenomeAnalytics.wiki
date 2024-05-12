@@ -68,17 +68,6 @@
 
 ***
 
-<details><summary> 02. Flye: Assembly </summary>
-<p>
-
-# Flye
-
-
-</details>
-</p>
-
-***
-
 <details><summary> 07. RagTag: Scaffolding to _Camellia sinensis_ </summary>
 <p>
 
@@ -100,7 +89,7 @@
 
 ***
 
-<details><summary> Final Genome Statistics </summary>
+<details><summary> 09. Final Genome Statistics </summary>
 <p>
 
 # Final Genome Statistics
