@@ -444,6 +444,75 @@ Directory: `/pickett_sphinx/projects/EPP531_AGA/zsmith10/franklinia/analysis/07_
 
 ## RagTag
 
+1. First, we copied over our assembly drafts without organelle sequences and the Camellia sinensis genome.
+```
+cp ../06_remove-organelles/cleaned_sequences/*decontam_organelle-filtered.fasta .
+cp /pickett_sphinx/projects/EPP531_AGA/zsmith10/franklinia/Csinensis_genome/Csinensis_genome.fasta .
+
+2. Next, we removed the unplaced scaffolds from the Camellia sinensis reference to simplify downstream visualization in SyRI. Of note, in a real-world scenario, we would *not* remove these scaffolds.
+```
+nano strip_scaffolds.sh
+```
+```
+# Check Chr number
+#echo "Hap1 Chromosome Count: "
+#grep '>' $hap1_fasta_ragtag | wc -l
+
+#echo "Hap2 Chromosome Count: "
+#grep '>' $hap2_fasta_ragtag | wc -l
+
+for hap_fasta in Csin*fasta
+do
+        hap_ChrOnly=$(echo $hap_fasta | sed 's/.fasta/.ChrOnly.fasta/')
+        awk '/^>/{if(++count<=15)print $0; else exit} !/^>/' $hap_fasta > $hap_ChrOnly
+        echo "$hap_ChrOnly"
+        echo "Haplotype Chromosome Count: "
+        grep '>' $hap_ChrOnly | wc -l
+done
+```
+```
+bash strip_scaffolds.sh
+```
+
+3. We then used RagTag to align the draft Franklinia genomes to the Camellia sinensis reference.
+```
+nano run_ragtag.sh
+```
+```
+eval "$(conda shell.bash hook)"
+conda activate ragtag
+
+for file in franklinia*fasta
+do
+        outdir=$(echo "$file" | sed 's/.fasta/.RAGTAG.out/')
+        echo $file
+        echo $outdir
+
+        ragtag.py scaffold \
+                /pickett_sphinx/projects/EPP531_AGA/zsmith10/franklinia/analysis/07_ragtag/Csinensis_genome.ChrOnly.fasta \
+                $file \
+                -t 10 \
+                -C \
+        && \
+        mv ragtag_output $outdir
+done
+
+# Rename files in each ragtag directory with the file prefix
+for dir in *.RAGTAG.out
+do
+        echo "$dir"
+        for file in "$dir"/*
+        do
+                echo "$file"
+                renamed_files=$(echo "$file" | sed -e "s@ragtag.scaffold@${dir}@")
+                echo "$renamed_files"
+                mv $file $renamed_files
+        done
+done
+```
+```
+bash run_ragtag.sh
+```
 
 </details>
 </p>
