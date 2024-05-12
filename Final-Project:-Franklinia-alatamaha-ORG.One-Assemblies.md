@@ -180,7 +180,35 @@ bash run_bbmap_stats.sh
 Directory: `/pickett_sphinx/projects/EPP531_AGA/zsmith10/franklinia/analysis/03_compleasm`
 
 ## Compleasm
+1. To assess completeness, we ran compleasm to generate higher accuracy BUSCO statistics directly on the assemblies in `02_flye`, outputting the results into this directory.
+```
+nano run_compleasm.sh
+```
+```
+eval "$(conda shell.bash hook)"
+conda activate compleasm
 
+for dir in /pickett_sphinx/projects/EPP531_AGA/zsmith10/franklinia/analysis/02_flye/*_outputs
+do
+        for assembly in $dir/*assembly.fasta
+        do
+                outfile=$(basename "$dir")
+                echo "$outfile"
+
+                compleasm \
+                        run \
+                        -a $assembly \
+                        -o ./$outfile \
+                        -t 10 \
+                        -l embryophyta
+        done
+done
+```
+```
+bash run_compleasm.sh
+```
+
+2. The completeness results are reported in the project manuscript.
 
 </details>
 </p>
@@ -192,10 +220,9 @@ Directory: `/pickett_sphinx/projects/EPP531_AGA/zsmith10/franklinia/analysis/03_
 
 Directory: `/pickett_sphinx/projects/EPP531_AGA/zsmith10/franklinia/analysis/04_fcs-gx`
 
-
 ## FCS-GX
 
-
+1. 
 </details>
 </p>
 
