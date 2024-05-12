@@ -6,6 +6,20 @@
 
 ***
 
+<details><summary> 00. Downloading Camellia sinensis references </summary>
+<p>
+
+Before beginning, we downloaded the following genome references from NCBI and stored them in the following directories to use later in the analysis.
+| Genome | NCBI Accession | Directory |
+| ------------- | ------------- | ------------- |
+| Camellia sinensis chromosome-scale genome  | GCA_963931765.1  | `/pickett_sphinx/projects/EPP531_AGA/zsmith10/franklinia/Csinensis_genome` |
+| Camellia sinensis mitochondria | NC_043914.1  | `/pickett_sphinx/projects/EPP531_AGA/zsmith10/franklinia/organelle_genomes` |
+| Camellia sinensis chloroplast | MH460639.1  | `/pickett_sphinx/projects/EPP531_AGA/zsmith10/franklinia/organelle_genomes`  |
+
+</details>
+</p>
+
+***
 
 <details><summary> 01. LongQC </summary>
 <p>
