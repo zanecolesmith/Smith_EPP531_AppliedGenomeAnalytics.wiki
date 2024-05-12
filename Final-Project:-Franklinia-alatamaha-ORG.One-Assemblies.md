@@ -33,7 +33,69 @@ Directory: `/pickett_sphinx/projects/EPP531_AGA/zsmith10/franklinia/analysis/01_
 ln -s ../../raw_data/concatenated_reads/*/franklinia_*.fastq.gz .
 ```
 
-2. 
+2. Run longqc.
+```
+nano run_longqc.sh
+```
+```
+#spack install squashfuse
+spack load apptainer
+spack load squashfuse
+
+# raw data path
+filepath_1=/pickett_sphinx/projects/EPP531_AGA/zsmith10/franklinia/raw_data/concatenated_reads/C1-4
+file_1=franklinia_C1-4.fastq.gz
+file_1_out=$(echo "$file_1" | sed 's/.fastq.gz/.longQC/')
+
+filepath_2=/pickett_sphinx/projects/EPP531_AGA/zsmith10/franklinia/raw_data/concatenated_reads/I33
+file_2=franklinia_I33.fastq.gz
+file_2_out=$(echo "$file_2" | sed 's/.fastq.gz/.longQC/')
+
+filepath_3=/pickett_sphinx/projects/EPP531_AGA/zsmith10/franklinia/raw_data/concatenated_reads/I58-88
+file_3=franklinia_I58-88.fastq.gz
+file_3_out=$(echo "$file_3" | sed 's/.fastq.gz/.longQC/')
+
+filepath_4=/pickett_sphinx/projects/EPP531_AGA/zsmith10/franklinia/raw_data/concatenated_reads/I84
+file_4=franklinia_I84.fastq.gz
+file_4_out=$(echo "$file_4" | sed 's/.fastq.gz/.longQC/')
+
+echo $filepath_1
+
+apptainer exec -B $PWD,$filepath_1 longqc_latest.sif \
+        longQC.py sampleqc \
+                -x ont-ligation \
+                -p 10 \
+                -o $file_1_out/ \
+                $filepath_1/$file_1
+echo $filepath_2
+apptainer exec -B $PWD,$filepath_2 longqc_latest.sif \
+        longQC.py sampleqc \
+                -x ont-ligation \
+                -p 10 \
+                -o $file_2_out/ \
+                $filepath_2/$file_2
+
+echo $filepath_3
+apptainer exec -B $PWD,$filepath_3 longqc_latest.sif \
+        longQC.py sampleqc \
+                -x ont-ligation \
+                -p 10 \
+                -o $file_3_out/ \
+                $filepath_3/$file_3
+
+echo $filepath_4
+apptainer exec -B $PWD,$filepath_4 longqc_latest.sif \
+        longQC.py sampleqc \
+                -x ont-ligation \
+                -p 10 \
+                -o $file_4_out \
+                $filepath_4/$file_4
+```
+```
+bash run_longqc.sh
+```
+
+3. Genome statistics are included in the project manuscript.
 
 </details>
 </p>
@@ -47,6 +109,65 @@ Directory: `/pickett_sphinx/projects/EPP531_AGA/zsmith10/franklinia/analysis/02_
 
 ## Flye
 
+1. First, we created a conda environment to install flye.
+```
+mamba create -n flye -c bioconda flye
+```
+
+2. Next, we linked the raw reads into this directory.
+```
+ln -s ../../raw_data/concatenated_reads/*/*fastq.gz .
+```
+
+3. We then ran flye on all four Franklinia accessions.
+```
+nano run_flye.sh
+```
+```
+for file in *fastq.gz
+do
+        outfile=$(echo "$file" | sed 's/.fastq.gz//')
+        flye --nano-hq $file \
+                --genome-size 790m \
+                --out-dir $outfile\_outputs \
+                --scaffold \
+                --threads 10
+done
+```
+```
+bash run_flye.sh
+```
+
+4. Then, we renamed the assemblies in each output directory.
+```
+mv franklinia_C1-4_outputs/assembly.fasta franklinia_C1-4_outputs/franklinia_C1-4.fasta
+mv franklinia_I33_outputs/assembly.fasta franklinia_I33_outputs/franklinia_I33.fasta
+mv franklinia_I58-88_outputs/assembly.fasta franklinia_I58-88_outputs/franklinia_I58-88.fasta
+mv franklinia_I84_outputs/assembly.fasta franklinia_I84_outputs/franklinia_I84.fasta
+```
+
+5. We used BBMAP to generate initial stats.
+```
+nano run_bbmap_stats.sh
+```
+```
+eval "$(conda shell.bash hook)"
+conda activate bbmap
+
+for dir in frank*
+do
+        for file in $dir/*.fasta
+        do
+                outfile=$(basename $file | sed 's/.fasta/.stats.txt/')
+                /home/zsmith10/miniconda3/envs/bbmap/bin/stats.sh -Xmx20g \
+                        in=$file \
+                        > $dir/$outfile
+        done
+done
+```
+```
+bash run_bbmap_stats.sh
+```
 
 </details>
 </p>
