@@ -6,7 +6,7 @@
 
 ***
 
-<details><summary> 00. Downloading <i>Camellia sinensis</i> references </summary>
+<details><summary> 00. Downloading Camellia sinensis references </summary>
 <p>
 
 Before beginning, we downloaded the following genome references from NCBI and stored them in the following directories to use later in the analysis.
@@ -437,7 +437,7 @@ bash run_step3_remove_organelle_contigs.sh
 
 ***
 
-<details><summary> 07. RagTag: Scaffolding to _Camellia sinensis_ </summary>
+<details><summary> 07. RagTag: Scaffolding to Camellia sinensis </summary>
 <p>
 
 Directory: `/pickett_sphinx/projects/EPP531_AGA/zsmith10/franklinia/analysis/07_ragtag`
