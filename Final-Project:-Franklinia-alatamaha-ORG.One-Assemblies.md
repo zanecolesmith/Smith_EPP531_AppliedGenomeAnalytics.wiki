@@ -448,6 +448,7 @@ Directory: `/pickett_sphinx/projects/EPP531_AGA/zsmith10/franklinia/analysis/07_
 ```
 cp ../06_remove-organelles/cleaned_sequences/*decontam_organelle-filtered.fasta .
 cp /pickett_sphinx/projects/EPP531_AGA/zsmith10/franklinia/Csinensis_genome/Csinensis_genome.fasta .
+```
 
 2. Next, we removed the unplaced scaffolds from the Camellia sinensis reference to simplify downstream visualization in SyRI. Of note, in a real-world scenario, we would *not* remove these scaffolds.
 ```
@@ -526,6 +527,126 @@ Directory: `/pickett_sphinx/projects/EPP531_AGA/zsmith10/franklinia/analysis/08_
 
 ## SyRI
 
+1. To start off, we copied our chromosome-only Camellia sinensis reference, as well as our scaffolded Franklinia assemblies.
+```
+cp ../07_ragtag/*RAGTAG.out/*fasta .
+cp ../07_ragtag/*ChrOnly* .
+```
+
+2. We then removed the Chromosome 0 scaffold from each Franklinia assembly, which was composed of all sequences that did not align the Camellia sinensis genome, and we renamed the chromosomes according to the Camellia sinensis reference by removing the `_RagTag` suffix appended to the Franklinia chromosome names.
+```
+nano run_strip_scaffolds.sh
+```
+```
+for hap_fasta in frank*fasta
+do
+        hap_ChrOnly=$(echo $hap_fasta | sed 's/.fasta/.ChrOnly.fasta/')
+        awk '/^>/{if(++count<=15)print $0; else exit} !/^>/' $hap_fasta > $hap_ChrOnly
+        echo "$hap_ChrOnly"
+        echo "Haplotype Chromosome Count: "
+        grep '>' $hap_ChrOnly | wc -l
+done
+
+for fasta in frank*ChrOnly.fasta
+do
+        out_fasta=$(echo "$fasta" | sed 's/.fasta/.Matched.fasta/')
+        cat $fasta | sed 's/_RagTag//g' > $out_fasta
+done
+
+```
+```
+bash run_strip_scaffolds.sh
+```
+
+3. Before running SyRI and plotsr, we created a genome names file to label the final figure.
+```
+nano genome_names.txt
+```
+```
+#file   name
+Csinensis_genome.ChrOnly.fasta  Camellia sinensis
+franklinia_C1-4.decontam_organelle-filtered.RAGTAG.out.ChrOnly.Matched.fasta    Franklinia: C1-4
+franklinia_I33.decontam_organelle-filtered.RAGTAG.out.ChrOnly.Matched.fasta     Franklinia: I33
+franklinia_I58-88.decontam_organelle-filtered.RAGTAG.out.ChrOnly.Matched.fasta  Franklinia: I58-88
+franklinia_I84.decontam_organelle-filtered.RAGTAG.out.ChrOnly.Matched.fasta     Franklinia: I84
+```
+
+4. We then ran SyRI and plotsr in a combined script to produce a synteny plot of Camellia sinensis versus the four Franklinia genomes.
+```
+nano run_plotsr.sh
+```
+```
+eval "$(conda shell.bash hook)"
+conda activate syri
+
+## Fastas
+franklinia_1=$(ls -1 *C1*ChrOnly.Matched.fasta)
+franklinia_2=$(ls -1 *I33*ChrOnly.Matched.fasta)
+franklinia_3=$(ls -1 *I58*ChrOnly.Matched.fasta)
+franklinia_4=$(ls -1 *I84*ChrOnly.Matched.fasta)
+tea=$(ls -1 *Csinensis*ChrOnly.fasta)
+
+BAM=franklinia-to-tea.bam
+base=$(echo $BAM | sed 's/.bam//')
+
+# Load minimap2
+spack load /b7zjybq
+
+# Align genomes
+minimap2 -ax asm5 -t 10 --eqx $tea $franklinia_1 \
+ | samtools sort -O BAM - > A_B.bam
+samtools index A_B.bam
+
+minimap2 -ax asm5 -t 10 --eqx $franklinia_1 $franklinia_2 \
+ | samtools sort -O BAM - > B_C.bam
+samtools index B_C.bam
+
+minimap2 -ax asm5 -t 10 --eqx $franklinia_2 $franklinia_3 \
+ | samtools sort -O BAM - > C_D.bam
+samtools index C_D.bam
+
+minimap2 -ax asm5 -t 10 --eqx $franklinia_3 $franklinia_4 \
+ | samtools sort -O BAM - > D_E.bam
+samtools index C_D.bam
+
+eval "$(conda shell.bash hook)"
+conda activate singularity
+
+# Run syri to establish synteny
+# Running syri for finding structural rearrangements between A and B
+singularity exec -B $PWD /home/zsmith10/software/syri_1.5.3--py38h3a7dea9_0.sif \
+        syri -c A_B.bam -r $tea -q $franklinia_1 -F B --prefix A_B_
+# Running syri for finding structural rearrangements between B and C
+singularity exec -B $PWD /home/zsmith10/software/syri_1.5.3--py38h3a7dea9_0.sif \
+        syri -c B_C.bam -r $franklinia_1 -q $franklinia_2 -F B --prefix B_C_
+# Running syri for finding structural rearrangements between C and D
+singularity exec -B $PWD /home/zsmith10/software/syri_1.5.3--py38h3a7dea9_0.sif \
+        syri -c C_D.bam -r $franklinia_2 -q $franklinia_3 -F B --prefix C_D_
+# Running syri for finding structural rearrangements between C and D
+singularity exec -B $PWD /home/zsmith10/software/syri_1.5.3--py38h3a7dea9_0.sif \
+        syri -c D_E.bam -r $franklinia_3 -q $franklinia_4 -F B --prefix D_E_
+
+# Visualize syri results with plotsr
+singularity exec -B $PWD /home/zsmith10/software/plotsr_1.1.0--pyh7cba7a3_0.sif \
+plotsr \
+    --sr A_B_syri.out \
+    --sr B_C_syri.out \
+    --sr C_D_syri.out \
+    --sr D_E_syri.out \
+    --genomes genome_names.txt \
+    -o Csinensis-to-Falatamaha_plot.png
+```
+```
+bash run_plotsr.sh
+```
+
+5. See full plot here:
+<details><summary> Synteny Plot </summary>
+<p>
+![Csinensis-to-Falatamaha_plot](https://github.com/zanecolesmith/Smith_EPP531_AppliedGenomeAnalytics/assets/115577973/7557d5e0-aa14-46c3-9a4a-3b32e8467d1f)
+
+</details>
+</p>
 
 </details>
 </p>
