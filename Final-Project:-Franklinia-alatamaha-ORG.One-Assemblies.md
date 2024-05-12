@@ -4,16 +4,22 @@
 * Project Directory: `/pickett_sphinx/projects/EPP531_AGA/zsmith10/franklinia`
 * Link to [project manuscript](https://docs.google.com/document/d/1NmDOv0MZUVtPatbTOfaxIFEl_YXEmSH8XHpirv1W3TA/edit).
 
+***
+
+
 <details><summary> 01. LongQC </summary>
 <p>
 
 Directory: `/pickett_sphinx/projects/EPP531_AGA/zsmith10/franklinia/analysis/01_longqc`
 
-# LongQC
+## LongQC
+
 1. We linked the raw sequence reads to the longqc directory
 ```
 ln -s ../../raw_data/concatenated_reads/*/franklinia_*.fastq.gz .
 ```
+
+2. 
 
 </details>
 </p>
@@ -25,7 +31,7 @@ ln -s ../../raw_data/concatenated_reads/*/franklinia_*.fastq.gz .
 
 Directory: `/pickett_sphinx/projects/EPP531_AGA/zsmith10/franklinia/analysis/02_flye`
 
-# Flye
+## Flye
 
 
 </details>
@@ -38,20 +44,21 @@ Directory: `/pickett_sphinx/projects/EPP531_AGA/zsmith10/franklinia/analysis/02_
 
 Directory: `/pickett_sphinx/projects/EPP531_AGA/zsmith10/franklinia/analysis/03_compleasm`
 
-# Compleasm
+## Compleasm
 
 
 </details>
 </p>
 
 ***
+
 <details><summary> 04. FCS-GX: NCBI Contaminant Screen </summary>
 <p>
 
 Directory: `/pickett_sphinx/projects/EPP531_AGA/zsmith10/franklinia/analysis/04_fcs-gx`
 
 
-# FCS-GX
+## FCS-GX
 
 
 </details>
@@ -65,7 +72,7 @@ Directory: `/pickett_sphinx/projects/EPP531_AGA/zsmith10/franklinia/analysis/04_
 Directory: `/pickett_sphinx/projects/EPP531_AGA/zsmith10/franklinia/analysis/05_fcs-adaptor`
 
 
-# FCS-adaptor
+## FCS-adaptor
 
 
 </details>
@@ -78,7 +85,7 @@ Directory: `/pickett_sphinx/projects/EPP531_AGA/zsmith10/franklinia/analysis/05_
 
 Directory: `/pickett_sphinx/projects/EPP531_AGA/zsmith10/franklinia/analysis/06_remove-organelles`
 
-# Organelle Removal
+## Organelle Removal
 
 
 </details>
@@ -91,7 +98,7 @@ Directory: `/pickett_sphinx/projects/EPP531_AGA/zsmith10/franklinia/analysis/06_
 
 Directory: `/pickett_sphinx/projects/EPP531_AGA/zsmith10/franklinia/analysis/07_ragtag`
 
-# RagTag
+## RagTag
 
 
 </details>
@@ -104,7 +111,7 @@ Directory: `/pickett_sphinx/projects/EPP531_AGA/zsmith10/franklinia/analysis/07_
 
 Directory: `/pickett_sphinx/projects/EPP531_AGA/zsmith10/franklinia/analysis/08_syri`
 
-# SyRI
+## SyRI
 
 
 </details>
@@ -117,7 +124,7 @@ Directory: `/pickett_sphinx/projects/EPP531_AGA/zsmith10/franklinia/analysis/08_
 
 Directory: `/pickett_sphinx/projects/EPP531_AGA/zsmith10/franklinia/analysis/09_final_stats`
 
-# Final Genome Statistics
+## Final Genome Statistics
 
 
 </details>
