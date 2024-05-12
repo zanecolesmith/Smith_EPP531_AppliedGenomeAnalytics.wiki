@@ -222,7 +222,72 @@ Directory: `/pickett_sphinx/projects/EPP531_AGA/zsmith10/franklinia/analysis/04_
 
 ## FCS-GX
 
-1. 
+1. To avoid issues with the containers, we copied our assemblies into this directory.
+```
+cp ../02_flye/*/*fasta .
+```
+
+2. Then, we ran FCS-GX to identify and remove contaminant sequences.
+```
+nano run_fcs-gx.sh
+```
+```
+eval "$(conda shell.bash hook)"
+conda activate singularity
+
+# I've included the following just to make sure all of the pathing is correct for the sif file/database.
+export FCS_DEFAULT_IMAGE=/pickett_sphinx/software/FCS/fcs-gx.sif
+SOURCE_DB_MANIFEST="https://ftp.ncbi.nlm.nih.gov/genomes/TOOLS/FCS/database/latest/all.manifest"
+LOCAL_DB="/pickett_sphinx/software/FCS/databases"
+
+# Path to database
+GXDB_LOC="/pickett_sphinx/software/FCS/databases"
+
+# NCBI Tax ID
+taxonomy_id=182302
+
+for file in *fasta
+do
+        python3 /pickett_sphinx/software/FCS/fcs.py screen genome \
+                --fasta $file \
+                --out-dir gx_out \
+                --gx-db "$GXDB_LOC/gxdb" \
+                --tax-id $taxonomy_id \
+                --contam-fasta-out \
+                >& ./$outdir\_screen_fcs.log
+done
+
+for file in *fasta
+do
+        prefix=$(echo "$file" | sed 's/.fasta//')
+        contam_out=$(echo "$file" | sed 's/.fasta/.contam.fasta/')
+        cleaned_out=$(echo "$file" | sed 's/.fasta/.decontam.fasta/')
+        action_report=$(ls -1 $prefix.$taxonomy_id.fcs_gx_report.txt)
+
+        echo "$file"
+        echo "$action_report"
+        echo "$cleaned_out"
+
+        python3 /pickett_sphinx/software/FCS/fcs.py \
+                clean genome \
+                --input=$file \
+                --action-report=$action_report \
+                --contam-fasta-out=$contam_out \
+                --output=$cleaned_out
+done
+```
+```
+bash run_fcs-gx.sh
+```
+
+3. The following is an example of contaminants from the I33 assembly.
+```
+##[["FCS genome report", 2, 1], {"git-rev": "v0.5.0+branch--HEAD", "run-date": "Thu May  9 04:33:39 2024", "db": {"build-date": "2023-01-24", "seqs": 3025824, "Gbp": 709.264}, "run-in$
+#seq_id start_pos       end_pos seq_len action  div     agg_cont_cov    top_tax_name
+contig_6961     1       5642517 5642517 EXCLUDE prok:high GC Gram+      97      Mycobacterium numidiamassiliense
+contig_7744     1       246533  246533  EXCLUDE prok:high GC Gram+      66      Mycobacterium parascrofulaceum
+```
+
 </details>
 </p>
 
@@ -233,9 +298,51 @@ Directory: `/pickett_sphinx/projects/EPP531_AGA/zsmith10/franklinia/analysis/04_
 
 Directory: `/pickett_sphinx/projects/EPP531_AGA/zsmith10/franklinia/analysis/05_fcs-adaptor`
 
-
 ## FCS-adaptor
 
+1. Thereafter, we copied the decontaminated sequences into the FCS-adaptor directory.
+```
+cp ../04_fcs-gx/*decontam.fasta .
+```
+
+2. Next, we ran FCS-adaptor to remove ONT adaptors.
+```
+nano run_fcs-adaptor.sh
+```
+```
+# Download the FCS-adaptor script
+curl -LO https://github.com/ncbi/fcs/raw/main/dist/run_fcsadaptor.sh
+
+# adjust permissions for the run script
+chmod 755 run_fcsadaptor.sh
+
+# Make in and out directories
+mkdir hap1_adaptor_out hap2_adaptor_out
+
+# Activate conda environment for singularity
+eval "$(conda shell.bash hook)"
+conda activate singularity
+
+# Put files in inputdir
+
+# Download the FCS-adaptor image
+curl https://ftp.ncbi.nlm.nih.gov/genomes/TOOLS/FCS/releases/latest/fcs-adaptor.sif -Lo fcs-adaptor.sif
+
+# Run FCS-adaptor
+for file in *fasta
+do
+        outdir=$(echo "$file" | sed 's/.fasta/trimmed.out')
+        ./run_fcsadaptor.sh \
+                --fasta-input $file \
+                --output-dir ./$outdir \
+                --euk \
+                --container-engine singularity \
+                --image fcs-adaptor.sif
+done
+```
+```
+bash run_fcs-adaptor.sh
+```
 
 </details>
 </p>
