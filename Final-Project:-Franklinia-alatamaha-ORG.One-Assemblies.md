@@ -356,6 +356,81 @@ Directory: `/pickett_sphinx/projects/EPP531_AGA/zsmith10/franklinia/analysis/06_
 
 ## Organelle Removal
 
+1. To simplify organelle removal, we concatenated the chloroplast and mitochondrial references together in the `franklinia/organelle_genomes` directory
+```
+# combine organelle genomes for mapping
+cat *fasta > Csinensis_organelles.fasta
+```
+
+2. We then copied over the decontaminated and adaptor-trimmed sequences and linked the concatenated organelle genome file.
+```
+cp -r ../05_fcs-adaptor/cleaned_sequences/ .
+ln -s /pickett_sphinx/projects/EPP531_AGA/zsmith10/franklinia/organelle_genomes/Csinensis_organelles.fasta .
+```
+
+3. Next we ran a series of custom python scripts to remove the mitrochondrial and chloroplast sequences from the assemblies.
+* Step 1: Align draft genomes to organelle assemblies.
+```
+nano run_step1_minimap2_align2organelles.sh
+```
+```
+eval "$(conda shell.bash hook)"
+conda activate minimap2
+
+organelle_reference=$(ls -1 *organelles.fasta)
+
+# Align to both organelles
+for fasta in cleaned_sequences/*fasta
+do
+        echo $fasta
+        paf_out=$(echo "$fasta" | sed 's/.fasta/.paf/')
+
+        minimap2 \
+                -t 10 \
+                -x asm5 \
+                $fasta \
+                $organelle_reference \
+                > $paf_out
+done
+```
+```
+bash run_step1_minimap2_align2organelles.sh
+```
+
+* Step 2: Find scaffolds with high coverage.
+```
+nano run_step2_find_scaffolds_by_paf_coverage.sh
+```
+```
+for paf in cleaned_sequences/*paf
+do
+        paf_out=$(basename $paf | sed 's/.paf/.organelle_list.txt/')
+
+        python3 find_scaffolds_by_paf_coverage.py \
+                $paf \
+                > $paf_out
+done
+```
+```
+bash run_step2_find_scaffolds_by_paf_coverage.sh
+```
+
+* Step 3: Remove organelle contigs.
+```
+nano run_step3_remove_organelle_contigs.sh
+```
+```
+for fasta in cleaned_sequences/*decontam.fasta
+do
+        list=$(basename $fasta | sed 's/.fasta/.organelle_list.txt/')
+        python remove_contigs_by_name.py \
+                $list \
+                $fasta
+done
+```
+```
+bash run_step3_remove_organelle_contigs.sh
+```
 
 </details>
 </p>
