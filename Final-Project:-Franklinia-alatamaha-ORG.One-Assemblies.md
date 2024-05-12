@@ -640,10 +640,11 @@ plotsr \
 bash run_plotsr.sh
 ```
 
-5. See full plot here:
+5. See full plot below or in the project manuscript.
 <details><summary> Synteny Plot </summary>
 <p>
-![Csinensis-to-Falatamaha_plot](https://github.com/zanecolesmith/Smith_EPP531_AppliedGenomeAnalytics/assets/115577973/7557d5e0-aa14-46c3-9a4a-3b32e8467d1f)
+![Csinensis-to-Falatamaha_plot](https://github.com/zanecolesmith/Smith_EPP531_AppliedGenomeAnalytics/assets/115577973/176f8465-8305-425e-bb4c-4ba5b4a837c6)
+
 
 </details>
 </p>
@@ -660,6 +661,57 @@ Directory: `/pickett_sphinx/projects/EPP531_AGA/zsmith10/franklinia/analysis/09_
 
 ## Final Genome Statistics
 
+1. We first copied our RagTag-scaffolded assemblies to generate a second round of statistcs.
+```
+cp ../07_ragtag/*RAGTAG.out/*fasta .
+```
+
+2. Next, we reran BBMAP stats.
+```
+nano run_bbmap_stats.sh
+```
+```
+eval "$(conda shell.bash hook)"
+conda activate bbmap
+
+for file in *.fasta
+do
+        outfile=$(basename $file | sed 's/.fasta/.stats.txt/')
+        /home/zsmith10/miniconda3/envs/bbmap/bin/stats.sh -Xmx20g \
+                in=$file \
+                > $outfile
+done
+```
+```
+bash run_bbmap_stats.sh
+```
+
+3. Finally, we re-ran compleasm
+```
+nano run_compleasm.sh
+```
+```
+eval "$(conda shell.bash hook)"
+conda activate compleasm
+
+for assembly in *.fasta
+do
+        outfile=$(basename "$assembly" | sed 's/.fasta/.BUSCO.out/')
+        echo "$outfile"
+
+        compleasm \
+                run \
+                -a $assembly \
+                -o ./$outfile \
+                -t 10 \
+                -l embryophyta
+done
+```
+```
+bash run_compleasm
+```
+
+4. Once again, all statistics are available in the project manuscript linked at the top of this wiki.
 
 </details>
 </p>
