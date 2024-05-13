@@ -50,7 +50,7 @@ conda install bioconda::plotsr
 ```
 nano run_plotsr.sh
 ```
-#Run Plotsr
+```
 plotsr --sr syri.out --genomes genomes.txt -o ChBrave_chr9-vs-K2_chr9.png -H 8 -W 10 -d 300
 ```
 ```
