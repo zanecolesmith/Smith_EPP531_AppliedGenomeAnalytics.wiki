@@ -683,8 +683,6 @@ eval "$(conda shell.bash hook)"
 conda activate python
 
 python3 find_scaffolds_by_paf_coverage.py sassafrass_v1.2_combined-runs_4n_s55.hic.hap4.p_ctg.mt_alignments.paf > sassafrass_v1.2_combined-runs_4n_s55.hic.hap4.p_ctg.mt_list.txt
-
-
 ```
 ```
 bash run_find_scaffolds_by_paf_coverage.qsh
@@ -728,6 +726,7 @@ Directory: `/lustre/isaac/proj/UTK0032/EPP_531_AppliedGenomeAnalytics/analysis/0
 1. After removing the organelles, we copied over the draft assembly and re-ran BUSCO to evaluate completeness.
 ```
 cp ../sassafrass_v1.2_combined-runs_4n_s55.hic.hap4.p_ctg.fasta.filtered.filtered .
+```
 ```
 nano run_busco.sh
 ```
