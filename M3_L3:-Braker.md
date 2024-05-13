@@ -1,18 +1,18 @@
-Dependencies Needed
-Prerequisites: Perl 5.8.0 or higher, Python 3.
-Databases: [Dfam](https://dfam.org/home), [Repbase](https://www.girinst.org/repbase/)
-Softwares: [Tandem Repeat Finder (TRF)](https://github.com/Benson-Genomics-Lab/TRF), [RECON](http://eddylab.org/software/recon/), [RMBlast](https://www.repeatmasker.org/rmblast/), [GenomeTools](https://genometools.org/), [LTR_retriever](https://github.com/oushujun/LTR_retriever), [MAFFT](https://mafft.cbrc.jp/alignment/software/), [CD-HIT](https://sites.google.com/view/cd-hit), [NINJA](https://github.com/TravisWheelerLab/NINJA)
-Search Engine: We will use BLAST.
-Core Softwares: [RepeatMasker](https://www.repeatmasker.org/RepeatMasker/), [RepeatModeler](https://www.repeatmasker.org/RepeatModeler/)
-Input Data: Redbud Genome
+Dependencies Needed:
+* Prerequisites: Perl 5.8.0 or higher, Python 3.
+* Databases: [Dfam](https://dfam.org/home), [Repbase](https://www.girinst.org/repbase/)
+* Software: [Tandem Repeat Finder (TRF)](https://github.com/Benson-Genomics-Lab/TRF), [RECON](http://eddylab.org/software/recon/), [RMBlast](https://www.repeatmasker.org/rmblast/), [GenomeTools](https://genometools.org/), [LTR_retriever](https://github.com/oushujun/LTR_retriever), [MAFFT](https://mafft.cbrc.jp/alignment/software/), [CD-HIT](https://sites.google.com/view/cd-hit), [NINJA](https://github.com/TravisWheelerLab/NINJA)
+* Search Engine: BLAST
+* Core Software: [RepeatMasker](https://www.repeatmasker.org/RepeatMasker/), [RepeatModeler](https://www.repeatmasker.org/RepeatModeler/)
+* Input Data: Redbud Genome
 
 
-0. Soft link the hap2 fasta.
+0. First, we soft linked the hap2 fasta.
 ```
 ln -s /pickett_sphinx/projects/EPP531_AGA/lyadav_EPPAGA/Syri/Redbud_Genome_Hap2.fasta .
 ```
 
-1. Building the database.
+1. Next, we built the database.
 ```
 # Load Perl
 spack load /ajwoixl
@@ -20,18 +20,17 @@ spack load /ajwoixl
 /pickett_shared/software/RepeatModeler-2.0.3/BuildDatabase -name Redbud -engine ncbi Redbud_Genome_Hap2.fasta
 ```
 
-2. RepeatModeler
+2. Then, we ran RepeatModeler to identify repeat motifs.
 ```
 /pickett_shared/software/RepeatModeler-2.0.3/RepeatModeler -pa 3 -engine ncbi -database Redbud 2>&1 | tee 00_Redbud_repeatmodeler.log
 ```
 
-3. Merge All the repeat libraries
+3. After, we merged all repeat libraries.
 ```
 cat /pickett_shared/software/RepeatMasker/Libraries/eudicotyledons-rm.fa /pickett_shared/software/RepeatMasker/Libraries/RMRB.fasta Path_to/Redbud-families.fa > Redbud_totalRepeatLib.fa
 ```
 
-4. RepeatMasker
- - Mask the genome.
+4. We then used RepeatMasker to mask the repeats in the genome.
 
 ```
 /pickett_shared/software/RepeatMasker/RepeatMasker \
@@ -46,9 +45,7 @@ cat /pickett_shared/software/RepeatMasker/Libraries/eudicotyledons-rm.fa /picket
 
 ```
 
-5a. Download RNAseq Data from NCBI
-Make a SRR-accession list .txt file
-
+5a. To download RNAseq Data from NCBI, we made an SRR-accession list .txt file.
 ```
 nano SRR_accession_list.txt
 ```
@@ -156,10 +153,17 @@ Check the stats on gff3 file
 cat braker.gff3 | awk '{a[$3]++}END{for(k in a){print k,a[k]}}'
 ```
 
-Homework
-Rub BUSCO on the protein fasta file.
+9b. For homework, we ran BUSCO on the protein database.
+```
+nano run_busco.sh
+```
+```
+```
+```
+bash run_busco.sh
+```
 
-9. EnTAP
+10. EnTAP
 The Eukaryotic Non-Model Transcriptome Annotation Pipeline ([EnTAP](https://onlinelibrary.wiley.com/doi/full/10.1111/1755-0998.13106)) is designed to improve the accuracy, speed, and flexibility of functional gene annotation for de novo assembled transcriptomes in non-model eukaryotes. [EnTAP Documentation](https://entap.readthedocs.io/en/v0.8.1-beta/introduction.html)
 
 Rename the BRAKER protein file
