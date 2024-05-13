@@ -1,3 +1,5 @@
+## RepeatModeler & RepeatMasker
+
 1. Link the files into the working directory.
 ```
 ln -s /pickett_sphinx/projects/EPP531_AGA/lyadav_EPPAGA/Syri/Redbud_Genome_Hap2.fasta .
