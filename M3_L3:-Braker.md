@@ -152,15 +152,33 @@ Check the stats on gff3 file
 ```
 cat braker.gff3 | awk '{a[$3]++}END{for(k in a){print k,a[k]}}'
 ```
+* Output:
+```
+mRNA 25375
+exon 125433
+CDS 125433
+intron 100058
+gene 21716
+start_codon 25360
+stop_codon 25369
+```
 
 9b. For homework, we ran BUSCO on the protein database.
+
+The protein.fa file is located here: `/pickett_sphinx/projects/EPP531_AGA/niece/redbud_braker/braker_hap2/braker.aa`
 ```
-nano run_busco.sh
+nano run_busco-protein.sh
 ```
 ```
+singularity exec -B $PWD /sphinx_local/images/ezlabgva-busco-v5.6.1_cv1.img \
+    busco \
+    -i braker.aa \
+    -m proteins \
+    -l embryophyta \
+    -c 5 -o busco_results
 ```
 ```
-bash run_busco.sh
+bash run_busco-protein.sh
 ```
 
 10. EnTAP
