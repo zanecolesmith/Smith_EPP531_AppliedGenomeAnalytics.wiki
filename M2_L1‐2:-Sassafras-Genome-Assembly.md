@@ -515,6 +515,101 @@ busco \
 
 Directory: `/lustre/isaac/proj/UTK0032/EPP_531_AppliedGenomeAnalytics/analysis/05_remove_chloroplast`
 
+1. First, we copied over our reads.
+```
+cp ../04_busco_polyploid/sassafrass_v1.2_combined-runs_4n_s55.hic.hap4.p_ctg.fasta
+```
+
+2. Then, we mapped the assembly to chloroplast.
+```
+nano run_minimap2chloro.qsh
+```
+```
+#!/bin/bash
+#SBATCH --job-name=run_minimap2chloroplast
+#SBATCH --nodes=1
+#SBATCH --ntasks=10
+#SBATCH --mem=10G
+#SBATCH -A ACF-UTK0032
+#SBATCH --partition=condo-ut-genomics
+#SBATCH --qos=genomics
+#SBATCH --time=1:00:00
+#SBATCH --mail-type=BEGIN,END,FAIL
+#SBATCH --mail-user=lwy647@vols.utk.edu
+
+eval "$(conda shell.bash hook)"
+conda activate minimap2
+
+chloroplast_genome=(s.albidum_chloroplast.fasta)
+primary_in=(sassafrass_v1.2_combined-runs_4n_s55.hic.hap4.p_ctg.fasta)
+primary_cp_out=$(basename $primary_in | sed 's/.fasta/.cp_alignments.paf/')
+
+# Chloroplast alignments
+minimap2 \
+        -t 10 \
+        -x asm5 \
+        $primary_in \
+        $chloroplast_genome \
+        > $primary_cp_out
+```
+```
+bash run_minimap2chloro.qsh
+```
+
+3. Next we found the organelle scaffold by coverage.
+```
+nano run_find_scaffolds_by_paf_coverage.qsh
+```
+```
+#!/bin/bash
+#SBATCH --job-name=run_minimap2chloroplast
+#SBATCH --nodes=1
+#SBATCH --ntasks=10
+#SBATCH --mem=10G
+#SBATCH -A ACF-UTK0032
+#SBATCH --partition=condo-ut-genomics
+#SBATCH --qos=genomics
+#SBATCH --time=1:00:00
+#SBATCH --mail-type=BEGIN,END,FAIL
+#SBATCH --mail-user=lwy647@vols.utk.edu
+
+eval "$(conda shell.bash hook)"
+conda activate python
+
+python3 find_scaffolds_by_paf_coverage.py sassafrass_v1.2_combined-runs_4n_s55.hic.hap4.p_ctg.cp_alignments.paf > sassafrass_v1.2_combined-runs_4n_s55.hic.hap4.p_ctg.cp_list.txt
+
+```
+```
+bash run_find_scaffolds_by_paf_coverage.qsh
+```
+
+4. Finally, we removed the organelle sequences.
+```
+nano run_remove_contigs_by_name.qsh
+```
+```
+#!/bin/bash
+#SBATCH --job-name=run_remove_contigs_by_name
+#SBATCH --nodes=1
+#SBATCH --ntasks=10
+#SBATCH --mem=10G
+#SBATCH -A ACF-UTK0032
+#SBATCH --partition=condo-ut-genomics
+#SBATCH --qos=genomics
+#SBATCH --time=1:00:00
+#SBATCH --mail-type=BEGIN,END,FAIL
+#SBATCH --mail-user=lwy647@vols.utk.edu
+
+eval "$(conda shell.bash hook)"
+conda activate biopython
+
+python3 remove_contigs_by_name.py sassafrass_v1.2_combined-runs_4n_s55.hic.hap4.p_ctg.cp_list.txt sassafrass_v1.2_combined-runs_4n_s55.hic.hap4.p_ctg.fasta
+
+```
+```
+bash run_remove_contigs_by_name.qsh
+```
+
 </p>
 </details>
 
@@ -525,6 +620,101 @@ Directory: `/lustre/isaac/proj/UTK0032/EPP_531_AppliedGenomeAnalytics/analysis/0
 
 Directory: `/lustre/isaac/proj/UTK0032/EPP_531_AppliedGenomeAnalytics/analysis/06_remove_mitochondria`
 
+1. First, we copied over our reads with chloroplasts removed.
+```
+cp ../04_busco_polyploid/sassafrass_v1.2_combined-runs_4n_s55.hic.hap4.p_ctg.fasta.filtered .
+```
+
+2. Then, we mapped this assembly to the mitochondrial reference for Cinnamomum camphora.
+```
+nano run_minimap2mito.qsh
+```
+```
+#!/bin/bash
+#SBATCH --job-name=run_minimap2mito
+#SBATCH --nodes=1
+#SBATCH --ntasks=10
+#SBATCH --mem=10G
+#SBATCH -A ACF-UTK0032
+#SBATCH --partition=short
+#SBATCH --qos=short
+#SBATCH --time=1:00:00
+#SBATCH --mail-type=BEGIN,END,FAIL
+#SBATCH --mail-user=lwy647@vols.utk.edu
+
+eval "$(conda shell.bash hook)"
+conda activate minimap2
+
+mt_genome=(c.camphora_mitochondria.fasta)
+primary_in=(sassafrass_v1.2_combined-runs_4n_s55.hic.hap4.p_ctg.fasta.filtered)
+primary_cp_out=$(basename $primary_in | sed 's/.fasta.filtered/.mt_alignments.paf/')
+
+# Chloroplast alignments
+minimap2 \
+        -t 10 \
+        -x asm5 \
+        $primary_in \
+        $mt_genome \
+        > $primary_cp_out
+
+```
+```
+bash run_minimap2mito.qsh
+```
+
+3. Next we found the organelle scaffold by coverage.
+```
+nano run_find_scaffolds_by_paf_coverage.qsh
+```
+```
+#!/bin/bash
+#SBATCH --job-name=run_minimap2mitochondria
+#SBATCH --nodes=1
+#SBATCH --ntasks=10
+#SBATCH --mem=10G
+#SBATCH -A ACF-UTK0032
+#SBATCH --partition=condo-ut-genomics
+#SBATCH --qos=genomics
+#SBATCH --time=1:00:00
+#SBATCH --mail-type=BEGIN,END,FAIL
+#SBATCH --mail-user=lwy647@vols.utk.edu
+
+eval "$(conda shell.bash hook)"
+conda activate python
+
+python3 find_scaffolds_by_paf_coverage.py sassafrass_v1.2_combined-runs_4n_s55.hic.hap4.p_ctg.mt_alignments.paf > sassafrass_v1.2_combined-runs_4n_s55.hic.hap4.p_ctg.mt_list.txt
+
+
+```
+```
+bash run_find_scaffolds_by_paf_coverage.qsh
+```
+
+4. Finally, we removed the organelle sequences.
+```
+nano run_remove_contigs_by_name.qsh
+```
+```
+#!/bin/bash
+#SBATCH --job-name=run_remove_contigs_by_name
+#SBATCH --nodes=1
+#SBATCH --ntasks=10
+#SBATCH --mem=10G
+#SBATCH -A ACF-UTK0032
+#SBATCH --partition=condo-ut-genomics
+#SBATCH --qos=genomics
+#SBATCH --time=1:00:00
+#SBATCH --mail-type=BEGIN,END,FAIL
+#SBATCH --mail-user=lwy647@vols.utk.edu
+
+eval "$(conda shell.bash hook)"
+conda activate python
+
+```
+```
+bash run_remove_contigs_by_name.qsh
+```
+
 </p>
 </details>
 
@@ -534,6 +724,70 @@ Directory: `/lustre/isaac/proj/UTK0032/EPP_531_AppliedGenomeAnalytics/analysis/0
 <p>
 
 Directory: `/lustre/isaac/proj/UTK0032/EPP_531_AppliedGenomeAnalytics/analysis/07_busco_post-organelle-removal`
+
+1. After removing the organelles, we copied over the draft assembly and re-ran BUSCO to evaluate completeness.
+```
+cp ../sassafrass_v1.2_combined-runs_4n_s55.hic.hap4.p_ctg.fasta.filtered.filtered .
+```
+nano run_busco.sh
+```
+```
+#!/bin/bash
+#SBATCH --job-name=run_busco
+#SBATCH --nodes=1
+#SBATCH --ntasks=20
+#SBATCH --mem=50G
+#SBATCH -A ACF-UTK0032
+#SBATCH --partition=short
+#SBATCH --qos=short
+#SBATCH --time=3:00:00
+#SBATCH --mail-type=BEGIN,END,FAIL
+#SBATCH --mail-user=lwy647@vols.utk.edu
+
+eval "$(conda shell.bash hook)"
+conda activate busco
+
+fasta=$(ls -1 *fasta.filtered.filtered)
+BUSCO_out=$(basename $fasta | sed 's/.fasta.filtered.filtered/.BUSCO/')
+
+busco \
+        -i $fasta \
+        -m genome \
+        -l embryophyta_odb10 \
+        -c 20 \
+        --out $BUSCO_out
+```
+```
+bash run_busco.sh
+```
+* Results:
+```
+        ***** Results: *****
+
+        C:97.4%[S:89.7%,D:7.7%],F:0.8%,M:1.8%,n:1614
+        1573    Complete BUSCOs (C)
+        1448    Complete and single-copy BUSCOs (S)
+        125     Complete and duplicated BUSCOs (D)
+        13      Fragmented BUSCOs (F)
+        28      Missing BUSCOs (M)
+        1614    Total BUSCO groups searched
+
+Assembly Statistics:
+        905     Number of scaffolds
+        905     Number of contigs
+        904202501       Total length
+        0.000%  Percent gaps
+        12 MB   Scaffold N50
+        12 MB   Contigs N50
+
+
+Dependencies and versions:
+        hmmsearch: 3.1
+        bbtools: 39.01
+        metaeuk: 6.a5d39d9
+        busco: 5.6.1
+
+```
 
 </p>
 </details>
