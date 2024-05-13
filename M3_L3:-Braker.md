@@ -97,8 +97,7 @@ STAR \
 >& star_hap1.out
 ```
 
-8. 
-Copy input files for BRAKER3
+8. Copy input files for BRAKER3
 ```
 cp /pickett_sphinx/projects/EPP531_AGA/lyadav_EPPAGA/Syri/Redbud_Ragtag_Salsa_Hap2.masked.fasta .
 cp /pickett_sphinx/projects/EPP531_AGA/lyadav_EPPAGA/Syri/Redbud_Hap1-rna_Aligned.sortedByCoord.out.bam .
